@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import {
   CheckCircle2,
   Download,
-  RotateCcw,
   Save,
   Shield,
   Upload,
@@ -19,7 +18,6 @@ interface SettingsViewProps {
   creations: SavedCreation[];
   onSaveSettings: (next: AppSettings) => void;
   onImportCreations: (items: SavedCreation[]) => void;
-  onResetUsage: () => void;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -27,7 +25,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   creations,
   onSaveSettings,
   onImportCreations,
-  onResetUsage,
 }) => {
   const [draft, setDraft] = useState<AppSettings>(settings);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -213,15 +210,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onChange={handleImportFile}
             className="hidden"
           />
-
-          <button
-            type="button"
-            onClick={onResetUsage}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 hover:border-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-700"
-          >
-            <RotateCcw className="w-4 h-4 text-amber-600" />
-            <span>Reset Local Monthly Demo Counter</span>
-          </button>
         </div>
 
         {importError && (

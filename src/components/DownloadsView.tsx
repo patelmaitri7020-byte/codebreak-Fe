@@ -10,6 +10,9 @@ interface DownloadsViewProps {
   usage: MonthlyUsageState;
   history: DownloadRecord[];
   creations: SavedCreation[];
+  isAuthenticated: boolean;
+  emailVerified: boolean;
+  onSignInClick: () => void;
   onRedownload: (
     creation: SavedCreation,
     exportType: 'worksheet' | 'answer_key',
@@ -22,6 +25,9 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({
   usage,
   history,
   creations,
+  isAuthenticated,
+  emailVerified,
+  onSignInClick,
   onRedownload,
   onGoToLab,
 }) => {
@@ -36,18 +42,23 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-4">
-          <UsageMeter usage={usage} />
+          <UsageMeter
+            usage={usage}
+            isAuthenticated={isAuthenticated}
+            emailVerified={emailVerified}
+            onSignInClick={onSignInClick}
+          />
 
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-card space-y-2.5 text-xs text-slate-600">
             <div className="flex items-center gap-2 font-bold text-navy-900 text-sm">
               <Info className="w-4 h-4 text-electric-600" />
-              <span>Export Counting & Architecture</span>
+              <span>Export Counting & Security</span>
             </div>
             <p className="leading-relaxed">
               Only completed PDF file exports increment your monthly counter. Failed generations or blocked quota attempts are never counted.
             </p>
             <p className="leading-relaxed text-slate-500">
-              In this local Starter Edition prototype, download counters are stored in browser localStorage. Commercial launch will use authenticated server-side quota enforcement.
+              Usage is enforced atomically in PostgreSQL per authenticated account and resets automatically at the start of each calendar month.
             </p>
           </div>
         </div>
