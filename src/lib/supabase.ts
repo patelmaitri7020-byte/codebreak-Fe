@@ -10,7 +10,8 @@ export const isSupabaseConfigured = Boolean(
     supabaseAnonKey &&
     supabaseUrl.startsWith('http') &&
     !supabaseUrl.includes('your-project-id') &&
-    !supabaseAnonKey.includes('your-supabase-anon-key')
+    !supabaseAnonKey.includes('your-supabase-anon-key') &&
+    !supabaseAnonKey.includes('PASTE_YOUR_')
 );
 
 export function getRememberMePreference(): boolean {
