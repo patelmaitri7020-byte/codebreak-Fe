@@ -18,9 +18,6 @@ import { UsageMeter } from './UsageMeter';
 interface DashboardViewProps {
   usage: MonthlyUsageState;
   creations: SavedCreation[];
-  isAuthenticated: boolean;
-  emailVerified: boolean;
-  onSignInClick: () => void;
   onCreateNew: (engine?: EngineId) => void;
   onOpenCreation: (creation: SavedCreation) => void;
   onDownloadWorksheet: (creation: SavedCreation) => void;
@@ -31,9 +28,6 @@ interface DashboardViewProps {
 export const DashboardView: React.FC<DashboardViewProps> = ({
   usage,
   creations,
-  isAuthenticated,
-  emailVerified,
-  onSignInClick,
   onCreateNew,
   onOpenCreation,
   onDownloadWorksheet,
@@ -82,13 +76,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           <div className="w-full lg:w-80 shrink-0">
-            <UsageMeter
-              usage={usage}
-              compact
-              isAuthenticated={isAuthenticated}
-              emailVerified={emailVerified}
-              onSignInClick={onSignInClick}
-            />
+            <UsageMeter usage={usage} compact />
           </div>
         </div>
       </section>

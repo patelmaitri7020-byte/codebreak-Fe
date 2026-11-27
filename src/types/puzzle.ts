@@ -15,8 +15,7 @@ export type NavSection =
   | 'lab'
   | 'creations'
   | 'downloads'
-  | 'settings'
-  | 'profile';
+  | 'settings';
 
 export type NumberCodeMode = 'standard' | 'reversed' | 'arithmetic' | 'custom';
 export type GridMode = 'standard' | 'keyword' | 'shuffled';
