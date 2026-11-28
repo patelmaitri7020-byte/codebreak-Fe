@@ -1,6 +1,6 @@
 import { DownloadRecord, EngineId, PaperSize } from '../types/puzzle';
 
-export const STARTER_MONTHLY_PDF_LIMIT = 30;
+export const STARTER_MONTHLY_PDF_LIMIT = 60;
 export const WARNING_REMAINING_THRESHOLD = 5;
 
 const USAGE_KEY = 'codebreak_lab_monthly_usage_v1';

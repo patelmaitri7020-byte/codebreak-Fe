@@ -46,12 +46,12 @@ const NAV_ITEMS: Array<{
   label: string;
   icon: React.FC<{ className?: string }>;
 }> = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'lab', label: 'Puzzle Lab', icon: FlaskConical },
-  { id: 'creations', label: 'My Creations', icon: FolderOpen },
-  { id: 'downloads', label: 'Downloads', icon: Download },
-  { id: 'settings', label: 'Settings', icon: Settings },
-];
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'lab', label: 'Puzzle Lab', icon: FlaskConical },
+    { id: 'creations', label: 'My Creations', icon: FolderOpen },
+    { id: 'downloads', label: 'Downloads', icon: Download },
+    { id: 'settings', label: 'Settings', icon: Settings },
+  ];
 
 export function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('dashboard');
@@ -168,7 +168,7 @@ export function App() {
     resetLocalUsagePrototype();
     setUsage(getMonthlyUsageState());
     setHistory(getDownloadHistory());
-    showToast('Local monthly download counter reset to 0/30.');
+    showToast('Local monthly download counter reset to 0/60.');
   };
 
   return (
@@ -208,11 +208,10 @@ export function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveNav(item.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-                    active
+                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${active
                       ? 'bg-electric-600 text-white shadow-sm'
                       : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                  }`}
+                    }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{item.label}</span>
@@ -231,13 +230,12 @@ export function App() {
             <button
               type="button"
               onClick={() => setActiveNav('downloads')}
-              className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-mono font-bold border transition-colors ${
-                usage.isLimitReached
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-mono font-bold border transition-colors ${usage.isLimitReached
                   ? 'bg-red-500/20 border-red-400/40 text-red-200'
                   : usage.isApproachingLimit
-                  ? 'bg-signal-500/20 border-signal-400/40 text-signal-300'
-                  : 'bg-navy-800 border-navy-600 text-slate-200 hover:border-electric-500'
-              }`}
+                    ? 'bg-signal-500/20 border-signal-400/40 text-signal-300'
+                    : 'bg-navy-800 border-navy-600 text-slate-200 hover:border-electric-500'
+                }`}
             >
               <Download className="w-3.5 h-3.5" />
               <span>
@@ -270,11 +268,10 @@ export function App() {
                     setActiveNav(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                    active
+                  className={`w-full flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold ${active
                       ? 'bg-electric-600 text-white'
                       : 'text-slate-300 hover:bg-white/10'
-                  }`}
+                    }`}
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Icon className="w-4 h-4" />
@@ -396,7 +393,7 @@ export function App() {
                 Monthly Starter Limit Reached
               </h3>
               <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                You have used all <strong>30 of 30</strong> monthly PDF exports included in the Starter Edition prototype ({usage.monthKey}).
+                You have used all <strong>60 of 60</strong> monthly PDF exports included in the Starter Edition prototype ({usage.monthKey}).
               </p>
               <p className="text-xs text-slate-500 mt-2 leading-relaxed">
                 Future commercial tiers will provide higher or unlimited monthly PDF exports via authenticated server-side billing. You can continue creating, verifying, and saving puzzles in My Creations.

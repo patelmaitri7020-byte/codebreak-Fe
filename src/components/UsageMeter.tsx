@@ -15,8 +15,8 @@ export const UsageMeter: React.FC<UsageMeterProps> = ({
   const barColor = usage.isLimitReached
     ? 'bg-red-500'
     : usage.isApproachingLimit
-    ? 'bg-signal-500'
-    : 'bg-electric-500';
+      ? 'bg-signal-500'
+      : 'bg-electric-500';
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 shadow-card p-5">
@@ -46,13 +46,12 @@ export const UsageMeter: React.FC<UsageMeterProps> = ({
             {usage.count} / {usage.limit} used
           </span>
           <span
-            className={`font-mono text-xs font-semibold ${
-              usage.isLimitReached
+            className={`font-mono text-xs font-semibold ${usage.isLimitReached
                 ? 'text-red-600'
                 : usage.isApproachingLimit
-                ? 'text-signal-600'
-                : 'text-emerald-700'
-            }`}
+                  ? 'text-signal-600'
+                  : 'text-emerald-700'
+              }`}
           >
             {usage.remaining} remaining
           </span>
@@ -78,7 +77,7 @@ export const UsageMeter: React.FC<UsageMeterProps> = ({
         <div className="mt-3 flex items-start gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2.5 text-xs text-red-900">
           <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold">Monthly Starter Edition limit reached (30/30).</p>
+            <p className="font-semibold">Monthly Starter Edition limit reached (60/60).</p>
             <p className="mt-0.5 text-red-700">
               Upgrade tiers will unlock higher export limits in a future release. You can still generate, edit, and save puzzles locally.
             </p>

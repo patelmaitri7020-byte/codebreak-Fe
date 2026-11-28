@@ -38,7 +38,7 @@ describe('Quality Control — Saved Creations & Monthly Download Tracking', () =
     expect(repo.list()).toHaveLength(0);
   });
 
-  it('tracks monthly exports, triggers warning near limit, enforces 30/month cap, and resets on new month', () => {
+  it('tracks monthly exports, triggers warning near limit, enforces 60/month cap, and resets on new month', () => {
     const now = new Date('2026-11-15T10:00:00Z');
     let state = getMonthlyUsageState(now);
     expect(state.count).toBe(0);
@@ -62,7 +62,7 @@ describe('Quality Control — Saved Creations & Monthly Download Tracking', () =
     expect(state.isApproachingLimit).toBe(true);
     expect(state.isLimitReached).toBe(false);
 
-    for (let i = 26; i <= 30; i++) {
+    for (let i = 26; i <= 60; i++) {
       state = recordSuccessfulExport(
         {
           puzzleId: `p_${i}`,
@@ -75,17 +75,17 @@ describe('Quality Control — Saved Creations & Monthly Download Tracking', () =
         now
       );
     }
-    expect(state.count).toBe(30);
+    expect(state.count).toBe(60);
     expect(state.remaining).toBe(0);
     expect(state.isLimitReached).toBe(true);
     expect(canExportPdf(now)).toBe(false);
-    expect(getDownloadHistory()).toHaveLength(30);
+    expect(getDownloadHistory()).toHaveLength(60);
 
     // Month rollover resets count
     const nextMonth = new Date('2026-12-01T10:00:00Z');
     const rolled = getMonthlyUsageState(nextMonth);
     expect(rolled.count).toBe(0);
-    expect(rolled.remaining).toBe(30);
+    expect(rolled.remaining).toBe(60);
     expect(canExportPdf(nextMonth)).toBe(true);
   });
 });
